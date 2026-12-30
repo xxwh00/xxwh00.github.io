@@ -1,0 +1,103 @@
+
+/* 1. 全局基础设置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. 网页整体 */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0b1120;
+    color: #e2e8f0;
+    line-height: 1.8;
+}
+
+/* 3. 首页顶部 */
+header {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #111827, #172554);
+    border-bottom: 1px solid #1e3a8a;
+}
+
+header h1 {
+    font-size: 42px;
+    color: #60a5fa;
+    margin-bottom: 15px;
+}
+
+header p {
+    color: #cbd5e1;
+    font-size: 18px;
+}
+
+/* 4. 内容区域 */
+main {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* 5. 每个内容卡片 */
+section {
+    background: #111c30;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid #263750;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+section:hover {
+    transform: translateY(-5px);
+    border-color: #3b82f6;
+}
+
+/* 6. 标题 */
+h2 {
+    color: #60a5fa;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+h3 {
+    color: #93c5fd;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+/* 7. 正文 */
+section p {
+    color: #cbd5e1;
+    font-size: 16px;
+}
+
+/* 8. 页面底部 */
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+    border-top: 1px solid #263750;
+    margin-top: 50px;
+}
+
+/* 9. 手机端适配 */
+@media (max-width: 600px) {
+    header {
+        padding: 65px 15px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    header p {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 20px;
+    }
+}
