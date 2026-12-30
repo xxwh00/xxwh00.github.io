@@ -1,103 +1,506 @@
 
-/* 1. 全局基础设置 */
+/* ========== 全局设置 ========== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
-/* 2. 网页整体 */
+:root {
+    --bg: #080d1a;
+    --card: #111a2e;
+    --blue: #60a5fa;
+    --cyan: #22d3ee;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: #0b1120;
-    color: #e2e8f0;
+    font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
     line-height: 1.8;
 }
 
-/* 3. 首页顶部 */
-header {
-    text-align: center;
-    padding: 100px 20px;
-    background: linear-gradient(135deg, #111827, #172554);
-    border-bottom: 1px solid #1e3a8a;
+/* ========== 导航栏 ========== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 13, 26, 0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #1e293b;
 }
 
-header h1 {
-    font-size: 42px;
-    color: #60a5fa;
+.nav-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span,
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+/* ========== 首页 ========== */
+
+.hero {
+    min-height: 620px;
+    padding: 100px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 80% 40%, #172c55 0%, transparent 50%),
+        linear-gradient(135deg, #080d1a, #101b32);
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #86efac;
+    background: #142b29;
+    padding: 7px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 35px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #4ade80;
+}
+
+.hero-subtitle {
+    color: var(--cyan);
+    letter-spacing: 5px;
+    font-size: 14px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 8vw, 82px);
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.hero h2 {
+    font-size: 23px;
+    margin: 12px 0;
+    color: #cbd5e1;
+}
+
+.hero-description {
+    color: var(--muted);
+    max-width: 550px;
+    margin: 20px 0;
+}
+
+.hero-tags,
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.hero-tags span,
+.project-tags span {
+    padding: 5px 13px;
+    border: 1px solid #29466b;
+    background: #12213a;
+    color: #93c5fd;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* ========== 按钮 ========== */
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    color: #08111f;
+    background: linear-gradient(135deg, #60a5fa, #22d3ee);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #22d3ee44;
+}
+
+.btn-outline {
+    color: var(--text);
+    border: 1px solid #475569;
+}
+
+.btn-outline:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+/* ========== 首页装饰 ========== */
+
+.hero-decoration {
+    position: relative;
+    width: 360px;
+    height: 300px;
+    flex-shrink: 0;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid #2563eb55;
+}
+
+.circle-one {
+    width: 280px;
+    height: 280px;
+    top: 0;
+    right: 0;
+}
+
+.circle-two {
+    width: 210px;
+    height: 210px;
+    top: 35px;
+    right: 35px;
+    border-color: #22d3ee66;
+}
+
+.code-card {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 300px;
+    padding: 22px;
+    background: #111c30;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    box-shadow: 0 15px 45px #0008;
+    font-family: Consolas, monospace;
+}
+
+.code-card span {
+    color: var(--cyan);
+}
+
+.code-card p {
+    color: #93c5fd;
+    font-size: 13px;
+}
+
+/* ========== 通用内容区 ========== */
+
+.section {
+    max-width: 1150px;
+    margin: auto;
+    padding: 95px 25px;
+}
+
+.section-dark {
+    max-width: none;
+    background: #0d1526;
+}
+
+.section-dark > * {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-title {
+    margin-bottom: 45px;
+}
+
+.section-title > span {
+    color: var(--cyan);
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    margin: 8px 0;
+}
+
+.section-title p {
+    color: var(--muted);
+}
+
+/* ========== 关于我 ========== */
+
+.about-card {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 35px;
+    padding: 35px;
+    background: var(--card);
+    border: 1px solid #263750;
+    border-radius: 15px;
+}
+
+.about-text h3 {
+    color: var(--blue);
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--muted);
     margin-bottom: 15px;
 }
 
-header p {
-    color: #cbd5e1;
-    font-size: 18px;
+.about-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
-/* 4. 内容区域 */
-main {
-    max-width: 1000px;
-    margin: 50px auto;
-    padding: 0 20px;
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 0;
+    border-bottom: 1px solid #263750;
 }
 
-/* 5. 每个内容卡片 */
-section {
-    background: #111c30;
-    padding: 30px;
-    margin-bottom: 25px;
+.info-item span {
+    color: var(--muted);
+}
+
+.info-item strong {
+    color: #bfdbfe;
+    text-align: right;
+}
+
+/* ========== 技术栈 ========== */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--card);
+    padding: 28px;
     border: 1px solid #263750;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+    box-shadow: 0 10px 30px #2563eb22;
+}
+
+.skill-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    color: #bfdbfe;
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* ========== 项目经历 ========== */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    padding: 32px;
+    border: 1px solid #263750;
+    background: linear-gradient(145deg, #111c30, #0e1728);
     border-radius: 15px;
     transition: 0.3s;
 }
 
-section:hover {
-    transform: translateY(-5px);
-    border-color: #3b82f6;
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan);
 }
 
-/* 6. 标题 */
-h2 {
-    color: #60a5fa;
-    font-size: 25px;
-    margin-bottom: 18px;
+.project-number {
+    font-size: 12px;
+    color: var(--cyan);
+    letter-spacing: 2px;
 }
 
-h3 {
-    color: #93c5fd;
-    margin-top: 20px;
-    margin-bottom: 8px;
+.project-icon {
+    font-size: 35px;
+    margin: 25px 0 12px;
 }
 
-/* 7. 正文 */
-section p {
-    color: #cbd5e1;
-    font-size: 16px;
+.project-card h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
 }
 
-/* 8. 页面底部 */
-footer {
+.project-card > p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.project-status {
+    color: #86efac;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* ========== 联系方式 ========== */
+
+.contact-card {
+    padding: 50px 25px;
     text-align: center;
-    padding: 30px;
-    color: #64748b;
-    border-top: 1px solid #263750;
-    margin-top: 50px;
+    border: 1px solid #29466b;
+    background: linear-gradient(135deg, #111c30, #172c55);
+    border-radius: 15px;
 }
 
-/* 9. 手机端适配 */
-@media (max-width: 600px) {
-    header {
-        padding: 65px 15px;
+.contact-card h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.contact-card p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* ========== 页脚 ========== */
+
+footer {
+    padding: 30px 20px;
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid #1e293b;
+}
+
+footer a {
+    display: inline-block;
+    color: var(--cyan);
+    text-decoration: none;
+    margin-top: 8px;
+}
+
+/* ========== 手机端适配 ========== */
+
+@media (max-width: 800px) {
+
+    .hero {
+        padding: 75px 7%;
     }
 
-    header h1 {
-        font-size: 30px;
+    .hero-decoration {
+        display: none;
     }
 
-    header p {
-        font-size: 15px;
+    .about-card {
+        grid-template-columns: 1fr;
     }
 
-    section {
-        padding: 20px;
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 29px;
+    }
+
+    .hero h2 {
+        font-size: 18px;
+    }
+
+    .info-item {
+        flex-direction: column;
     }
 }
